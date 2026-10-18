@@ -1,8 +1,8 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from Main import app
-from Normalisasi import normalize
+from main import app
+from normalisasi import normalize
 
 
 @pytest.fixture(scope="module")

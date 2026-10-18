@@ -7,7 +7,7 @@ from pathlib import Path
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
-from Normalisasi import normalize
+from normalisasi import normalize
 
 BOBOT_KATA = 0.5
 SKOR_MIN = 0.25

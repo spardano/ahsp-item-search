@@ -11,7 +11,7 @@ from typing import List, Optional
 from fastapi import Depends, FastAPI, HTTPException, Query
 from pydantic import BaseModel
 
-from Search import SearchUnit
+from search import SearchUnit
 
 _mesin: Optional[SearchUnit] = None
 
