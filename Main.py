@@ -61,7 +61,7 @@ class Komponen(BaseModel):
     perlu_cek: bool
     nama_shs_cocok: Optional[str] = None
     harga_satuan: Optional[float] = None
-    # jumlah_harga: Optional[float] = None
+    jumlah_harga: Optional[float] = None
     status_pencocokan: Optional[str] = None
 
 class DetailItem(BaseModel):
@@ -110,11 +110,7 @@ def get_ahsp_items(
     mesin: SearchUnit = Depends(get_mesin),
 ):
     """Mendapatkan daftar item AHSP dengan pagination dan filter opsional."""
-    p = page if isinstance(page, int) else 1
-    ps = page_size if isinstance(page_size, int) else 20
-    d = divisi if isinstance(divisi, str) else None
-    kat = kategori if isinstance(kategori, str) else None
-    return mesin.list_items(page=p, page_size=ps, divisi=d, kategori=kat)
+    return mesin.list_items(page=page, page_size=page_size, divisi=divisi, kategori=kategori)
 
 @app.get("/search", response_model=ResponseCari)
 def search(
@@ -128,8 +124,7 @@ def search(
     `true` BUKAN jaminan kandidat pertama benar: skor tidak bisa membedakan benar dan salah,
     jadi antarmuka sebaiknya selalu membiarkan user memilih dari daftar.
     """
-    limit = k if isinstance(k, int) else 5
-    return mesin.cari(q, limit)
+    return mesin.cari(q, k)
 
 @app.get("/items/{item_id:path}", response_model=DetailItem)
 def detail_item(item_id: str, mesin: SearchUnit = Depends(get_mesin)):

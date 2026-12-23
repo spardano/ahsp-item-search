@@ -57,12 +57,12 @@ Dataset bersumber dari **Surat Edaran Dirjen Bina Konstruksi No. 182/SE/Dk/2025 
 Jalankan server API menggunakan Uvicorn:
 
 ```bash
-uvicorn Main:app --reload --port 8000
+uvicorn main:app --reload --port 8000
 ```
 
 > **Catatan**: Jika file data CSV diletakkan di direktori lain, tentukan path melalui *environment variable* `AHSP_DATA_DIR`:
 > ```bash
-> AHSP_DATA_DIR=/path/ke/data uvicorn Main:app --reload
+> AHSP_DATA_DIR=/path/ke/data uvicorn main:app --reload
 > ```
 
 Akses dokumentasi interaktif (Swagger UI) di browser:
@@ -199,6 +199,31 @@ Mengambil informasi lengkap satu item AHSP beserta uraian koefisien komponen ten
   }
   ```
 
+
+---
+
+## Manajemen Database Supabase & Delta Versioning
+
+Skema database mendukung data regulasi AHSP multi-tahun dan Standar Harga Satuan (SHS) multi-daerah di Supabase (PostgreSQL) dengan delta versioning:
+- **Edisi Dasar (Base 2026)**: disimpan penuh sebagai acuan awal.
+- **Edisi Revisi**: hanya menyimpan item baru dan item yang berubah. Item yang identik diwarisi dari edisi induk melalui view `v_ahsp_resolved_items`.
+
+### 1. Eksekusi Skema Database
+Jalankan isi file [`schema_supabase.sql`](schema_supabase.sql) di **Supabase Dashboard > SQL Editor**.
+
+### 2. Dashboard Admin (Streamlit)
+```bash
+.venv/bin/streamlit run admin_app.py
+```
+
+- **Upload AHSP Nasional (Delta)**: membandingkan CSV baru terhadap edisi induk dan hanya mengunggah item baru/berubah.
+- **Upload SHS Harga Daerah**: memperbarui harga satuan per kota/kabupaten dan tahun anggaran.
+- **Monitoring & Cek Data**: menampilkan jumlah baris per tabel, hirarki edisi, dan kueri uji `v_ahsp_regional_pricing`.
+
+### 3. Migrasi CLI
+```bash
+python migrate_to_supabase.py
+```
 
 ---
 

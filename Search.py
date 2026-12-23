@@ -15,6 +15,9 @@ SKOR_MIN = 0.25
 class SearchUnit:
     def __init__(self, folder_data: str | Path = "."):
         folder = Path(folder_data)
+        if not (folder / "ahsp_items.csv").exists() and (folder / "ahsp_file" / "ahsp_items.csv").exists():
+            folder = folder / "ahsp_file"
+
         self.items = pd.read_csv(folder / "ahsp_items.csv", dtype=str).fillna("")
         file_prices = folder / "ahsp_components_with_prices.csv"
         file_comp = folder / "ahsp_components.csv"
@@ -33,7 +36,6 @@ class SearchUnit:
 
         self.komponen = df_comp
         self._index_komponen = {k: g for k, g in self.komponen.groupby("item_id", sort=False)}
-        self.index_komponen = self._index_komponen
 
         #teks yang dicari: uraian + kategori (kategori untuk membedakan item mirip)
         teks = (self.items["uraian"] + " " + self.items["kategori"]).map(normalize)
